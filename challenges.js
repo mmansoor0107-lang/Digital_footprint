@@ -4,6 +4,11 @@ var doneCount = 0;
 var pointsEarned = 0;
 var currentFilter = "all";
 
+// Hamburger menu
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("open");
+}
+
 // Join button: shows the checkbox
 function joinChallenge(number) {
     document.getElementById("card" + number).classList.add("joined");
@@ -34,6 +39,8 @@ function updateTracker() {
     document.getElementById("doneCount").innerHTML = doneCount;
     document.getElementById("pointsEarned").innerHTML = pointsEarned;
     document.getElementById("meterFill").style.width = (pointsEarned / 155 * 100) + "%";
+
+    localStorage.setItem("challengePoints", pointsEarned);
 }
 
 // Filter buttons: shows or hides the cards
