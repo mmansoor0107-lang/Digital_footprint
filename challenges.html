@@ -1,3 +1,4 @@
+<!-- Author: Mansoor -->
 <!DOCTYPE html>
 <html lang="en">
 
@@ -18,7 +19,9 @@
     <header>
         <a class="logo" href="index.html">Digital Footprint</a>
 
-        <nav>
+        <button type="button" class="menu-button" aria-label="Open menu" onclick="toggleMenu()">&#9776;</button>
+
+        <nav id="menu" aria-label="Main navigation">
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
@@ -34,72 +37,127 @@
         <h1>Challenges</h1>
     </section>
 
-    <div class="filters">
-        <button type="button">All</button>
-        <button type="button">Daily</button>
-        <button type="button">Weekly</button>
-    </div>
+    <main class="container challenge-area">
 
-    <main class="container challenge-grid">
-
-        <div class="challenge-card">
-            <div class="challenge-image"></div>
-
-            <h3>Stream Less</h3>
-            <p>Cut your streaming by one hour today.</p>
-            <p class="points">10 Points</p>
-
-            <button type="button">Join</button>
+        <div class="filters">
+            <button type="button" class="selected" id="filter-all" onclick="filterCards('all')">All</button>
+            <button type="button" id="filter-daily" onclick="filterCards('daily')">Daily</button>
+            <button type="button" id="filter-weekly" onclick="filterCards('weekly')">Weekly</button>
+            <button type="button" class="desktop-only" id="filter-completed" onclick="filterCards('completed')">Completed</button>
         </div>
 
-        <div class="challenge-card">
-            <div class="challenge-image"></div>
+        <section class="tracker">
+            <h2>Your Progress</h2>
 
-            <h3>Inbox Clean-up</h3>
-            <p>Delete old emails and unwanted newsletters.</p>
-            <p class="points">15 Points</p>
+            <p>Challenges completed: <strong id="doneCount">0</strong> / 6</p>
 
-            <button type="button">Join</button>
-        </div>
+            <p>Points earned: <strong id="pointsEarned">0</strong> / 155</p>
 
-        <div class="challenge-card">
-            <div class="challenge-image"></div>
+            <div class="meter">
+                <div class="meter-fill" id="meterFill"></div>
+            </div>
 
-            <h3>Camera Off</h3>
-            <p>Turn your camera off during one suitable video call.</p>
-            <p class="points">10 Points</p>
+            <button type="button" onclick="resetAll()">Reset progress</button>
+        </section>
 
-            <button type="button">Join</button>
-        </div>
+        <div class="row g-4">
 
-        <div class="challenge-card">
-            <div class="challenge-image"></div>
+            <div class="col-12 col-md-6 col-lg-4" id="card1" data-type="daily">
+                <div class="challenge-card">
+                    <div class="challenge-image"></div>
 
-            <h3>Cloud Spring Clean</h3>
-            <p>Remove cloud files you no longer need.</p>
-            <p class="points">30 Points</p>
+                    <h2>Stream Less</h2>
+                    <p>Cut your streaming by one hour today.</p>
+                    <p class="points">10 Points</p>
 
-            <button type="button">Join</button>
-        </div>
+                    <label class="check-row">
+                        <input type="checkbox" id="check1" onclick="tickChallenge(1, 10)"> Mark as complete
+                    </label>
 
-        <div class="challenge-card">
-            <div class="challenge-image"></div>
+                    <button type="button" class="join-button" id="join1" onclick="joinChallenge(1)">Join</button>
+                </div>
+            </div>
 
-            <h3>Standard Definition</h3>
-            <p>Try streaming in lower quality this week.</p>
-            <p class="points">40 Points</p>
+            <div class="col-12 col-md-6 col-lg-4" id="card2" data-type="daily">
+                <div class="challenge-card">
+                    <div class="challenge-image"></div>
 
-            <button type="button">Join</button>
-        </div>
+                    <h2>Inbox Clean-up</h2>
+                    <p>Delete old emails and unwanted newsletters.</p>
+                    <p class="points">15 Points</p>
 
-        <div class="challenge-card">
-            <div class="challenge-image"></div>
+                    <label class="check-row">
+                        <input type="checkbox" id="check2" onclick="tickChallenge(2, 15)"> Mark as complete
+                    </label>
 
-            <h3>Unplug Sunday</h3>
-            <p>Switch off unused devices and chargers.</p>
-            <p class="points">50 Points</p>
+                    <button type="button" class="join-button" id="join2" onclick="joinChallenge(2)">Join</button>
+                </div>
+            </div>
 
-            <button type="button">Join</button>
+            <div class="col-12 col-md-6 col-lg-4" id="card3" data-type="daily">
+                <div class="challenge-card">
+                    <div class="challenge-image"></div>
+
+                    <h2>Camera Off</h2>
+                    <p>Turn your camera off during one suitable video call.</p>
+                    <p class="points">10 Points</p>
+
+                    <label class="check-row">
+                        <input type="checkbox" id="check3" onclick="tickChallenge(3, 10)"> Mark as complete
+                    </label>
+
+                    <button type="button" class="join-button" id="join3" onclick="joinChallenge(3)">Join</button>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4" id="card4" data-type="weekly">
+                <div class="challenge-card">
+                    <div class="challenge-image"></div>
+
+                    <h2>Cloud Spring Clean</h2>
+                    <p>Remove cloud files you no longer need.</p>
+                    <p class="points">30 Points</p>
+
+                    <label class="check-row">
+                        <input type="checkbox" id="check4" onclick="tickChallenge(4, 30)"> Mark as complete
+                    </label>
+
+                    <button type="button" class="join-button" id="join4" onclick="joinChallenge(4)">Join</button>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4" id="card5" data-type="weekly">
+                <div class="challenge-card">
+                    <div class="challenge-image"></div>
+
+                    <h2>Standard Definition</h2>
+                    <p>Try streaming in lower quality this week.</p>
+                    <p class="points">40 Points</p>
+
+                    <label class="check-row">
+                        <input type="checkbox" id="check5" onclick="tickChallenge(5, 40)"> Mark as complete
+                    </label>
+
+                    <button type="button" class="join-button" id="join5" onclick="joinChallenge(5)">Join</button>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4" id="card6" data-type="weekly">
+                <div class="challenge-card">
+                    <div class="challenge-image"></div>
+
+                    <h2>Unplug Sunday</h2>
+                    <p>Switch off unused devices and chargers.</p>
+                    <p class="points">50 Points</p>
+
+                    <label class="check-row">
+                        <input type="checkbox" id="check6" onclick="tickChallenge(6, 50)"> Mark as complete
+                    </label>
+
+                    <button type="button" class="join-button" id="join6" onclick="joinChallenge(6)">Join</button>
+                </div>
+            </div>
+
         </div>
 
     </main>
@@ -108,6 +166,8 @@
         <p>Digital Footprint</p>
         <p>Page author: Mansoor | 2026 Group F</p>
     </footer>
+
+    <script src="js/challenges.js"></script>
 
 </body>
 </html>
